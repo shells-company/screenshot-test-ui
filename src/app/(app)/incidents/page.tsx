@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useSearchParams } from "next/navigation";
-import { CheckCircle2, MessageSquare, ShieldAlert } from "lucide-react";
+import { CheckCircle2, MessageSquare, ShieldAlert, Siren } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
@@ -99,9 +99,19 @@ function IncidentsInner() {
                   </Select>
                 </div>
                 <div className="ml-auto flex gap-2">
+                  {incident.status !== "resolved" && (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      data-testid="incident-escalate"
+                      onClick={() => toast("Paged the on-call rotation", { description: `${incident.title} was escalated to the secondary on-call.` })}
+                    >
+                      <Siren data-icon="inline-start" /> Escalate
+                    </Button>
+                  )}
                   {incident.status === "open" && (
                     <Button variant="outline" size="sm" onClick={() => dispatch({ type: "incident.status", id: incident.id, status: "acknowledged" })}>
-                      Acknowledge
+                      Take ownership
                     </Button>
                   )}
                   {incident.status !== "resolved" && (
