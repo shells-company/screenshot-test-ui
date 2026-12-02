@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Textarea } from "@/components/ui/textarea";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -45,12 +46,14 @@ function ApiKeysInner() {
   const [name, setName] = React.useState("");
   const [expiry, setExpiry] = React.useState("90");
   const [scopes, setScopes] = React.useState<string[]>(["projects:read", "deployments:read"]);
+  const [allowedIps, setAllowedIps] = React.useState("");
   const [created, setCreated] = React.useState<string | null>(null);
 
   const reset = () => {
     setName("");
     setExpiry("90");
     setScopes(["projects:read", "deployments:read"]);
+    setAllowedIps("");
   };
 
   return (
@@ -184,6 +187,18 @@ function ApiKeysInner() {
                   </SelectContent>
                 </Select>
               </div>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="key-allowed-ips">Allowed IP ranges</Label>
+              <Textarea
+                id="key-allowed-ips"
+                data-testid="api-key-allowed-ips"
+                className="min-h-16 font-mono text-xs"
+                placeholder={"203.0.113.0/24\n198.51.100.7"}
+                value={allowedIps}
+                onChange={(e) => setAllowedIps(e.target.value)}
+              />
+              <p className="text-xs text-muted-foreground">One IPv4 or IPv6 CIDR per line. Requests from other addresses are rejected with 403. Leave empty to allow any address.</p>
             </div>
             <div className="space-y-2">
               <Label>Scopes</Label>
