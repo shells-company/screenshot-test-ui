@@ -36,7 +36,7 @@ All timestamps are relative to a fixed `NOW` in `src/lib/data.ts`, so relative t
 | `/audit-log` | Filterable audit table |
 | `/usage` | Usage charts and plan quotas |
 | `/settings` | Vertical tabs: general, billing (`?tab=billing`), integrations, notifications, security |
-| `/login` | Mock sign-in page (no auth) |
+| `/login` | Sign-in page: username `user`, password `password`. Every other route redirects here without the `orbit_session` cookie |
 
 Useful edge cases: `sandbox-playground` has no deployments (empty state), `ingest-pipeline` is down (alert banner), `legacy-cron` is paused, and `⌘K` opens the command palette anywhere.
 

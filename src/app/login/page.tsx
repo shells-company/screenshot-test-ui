@@ -1,16 +1,17 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { GitBranch, Orbit } from "lucide-react";
+import { Orbit } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
 
 export default function LoginPage() {
   const router = useRouter();
+  const [error, setError] = React.useState<string | null>(null);
   return (
     <div className="flex min-h-svh items-center justify-center bg-muted/40 p-4">
       <div className="w-full max-w-sm space-y-6">
@@ -23,35 +24,35 @@ export default function LoginPage() {
         <Card>
           <CardHeader>
             <CardTitle>Sign in</CardTitle>
-            <CardDescription>Use your work email or a connected provider.</CardDescription>
+            <CardDescription>Sign in with your Orbit username and password.</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <Button variant="outline" className="w-full" onClick={() => router.push("/")}>
-              <GitBranch data-icon="inline-start" /> Continue with GitHub
-            </Button>
-            <div className="flex items-center gap-3 text-xs text-muted-foreground">
-              <Separator className="flex-1" /> or <Separator className="flex-1" />
-            </div>
+          <CardContent>
             <form
               className="space-y-3"
               onSubmit={(e) => {
                 e.preventDefault();
+                const form = new FormData(e.currentTarget);
+                if (form.get("username") !== "user" || form.get("password") !== "password") {
+                  setError("Incorrect username or password.");
+                  return;
+                }
+                document.cookie = "orbit_session=1; path=/; max-age=86400; samesite=lax";
                 router.push("/");
               }}
             >
               <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" placeholder="you@company.com" defaultValue="sam@orbit.dev" />
+                <Label htmlFor="username">Username</Label>
+                <Input id="username" name="username" autoComplete="username" />
               </div>
               <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <Label htmlFor="password">Password</Label>
-                  <Link href="#" className="text-xs text-muted-foreground hover:underline">
-                    Forgot password?
-                  </Link>
-                </div>
-                <Input id="password" type="password" defaultValue="password" />
+                <Label htmlFor="password">Password</Label>
+                <Input id="password" name="password" type="password" autoComplete="current-password" />
               </div>
+              {error && (
+                <p className="text-sm text-destructive" data-testid="login-error">
+                  {error}
+                </p>
+              )}
               <Button type="submit" className="w-full">
                 Sign in
               </Button>
