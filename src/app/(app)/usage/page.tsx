@@ -40,6 +40,9 @@ export default function UsagePage() {
         description={`Billing period Sep 1 – Sep 30, 2026 · renews ${formatDate(org.renewsAt)}`}
         actions={
           <>
+            <Button variant="outline" nativeButton={false} render={<Link href="/usage/spend-limits" />} data-testid="spend-limits-link">
+              Spend limits
+            </Button>
             <Select value={range} onValueChange={(v) => setRange(v as string)}>
               <SelectTrigger className="w-40">
                 <SelectValue />
